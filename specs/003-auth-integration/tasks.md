@@ -23,8 +23,8 @@
 
 **Purpose**: Configure environment variables and create base files needed by all stories
 
-- [ ] T001 Create environment variable template in .env.example (VITE_API_BASE_URL, VITE_USE_SIMULATED_AUTH)
-- [ ] T002 [P] Create local environment file .env with development API URL (http://localhost:8080)
+- [x] T001 Create environment variable template in .env.example (VITE_API_BASE_URL, VITE_USE_SIMULATED_AUTH)
+- [x] T002 [P] Create local environment file .env with development API URL (http://localhost:8080)
 
 ---
 
@@ -36,21 +36,21 @@
 
 ### TypeScript Types
 
-- [ ] T003 Create API response types in src/types/api.ts (ApiResponse, ApiErrorResponse, ApiResult, ApiUser, AuthApiResponse, OAuthApiResponse, TokenRefreshApiResponse, OAuthInitApiResponse, ProfileApiResponse, request types, AuthErrorCode, ERROR_MESSAGES, isApiError, getErrorMessage)
-- [ ] T004 [P] Update User type in src/types/auth.ts (add id, username, firstName, lastName, timezone, isActive, createdAt, updatedAt; update AuthState to include isInitializing and error)
-- [ ] T005 [P] Add AuthTokens interface and OAuthProvider type in src/types/auth.ts
+- [x] T003 Create API response types in src/types/api.ts (ApiResponse, ApiErrorResponse, ApiResult, ApiUser, AuthApiResponse, OAuthApiResponse, TokenRefreshApiResponse, OAuthInitApiResponse, ProfileApiResponse, request types, AuthErrorCode, ERROR_MESSAGES, isApiError, getErrorMessage)
+- [x] T004 [P] Update User type in src/types/auth.ts (add id, username, firstName, lastName, timezone, isActive, createdAt, updatedAt; update AuthState to include isInitializing and error)
+- [x] T005 [P] Add AuthTokens interface and OAuthProvider type in src/types/auth.ts
 
 ### Token Storage Utilities
 
-- [ ] T006 Create token storage utilities in src/utils/tokenStorage.ts (STORAGE_KEYS, getRefreshToken, setRefreshToken, clearTokens, getTokenExpiry, setTokenExpiry, isTokenExpiringSoon, TOKEN_REFRESH_THRESHOLD_MS)
+- [x] T006 Create token storage utilities in src/utils/tokenStorage.ts (STORAGE_KEYS, getRefreshToken, setRefreshToken, clearTokens, getTokenExpiry, setTokenExpiry, isTokenExpiringSoon, TOKEN_REFRESH_THRESHOLD_MS)
 
 ### Base API Client
 
-- [ ] T007 Create base API client in src/utils/api.ts (API_BASE_URL from env, apiClient function with auth header injection, JSON parsing, error transformation, network error handling)
+- [x] T007 Create base API client in src/utils/api.ts (API_BASE_URL from env, apiClient function with auth header injection, JSON parsing, error transformation, network error handling)
 
 ### Auth API Functions
 
-- [ ] T008 Create auth API functions in src/utils/authApi.ts (register, login, logout, refreshToken, getProfile, transformUser helper)
+- [x] T008 Create auth API functions in src/utils/authApi.ts (register, login, logout, refreshToken, getProfile, transformUser helper)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin
 
@@ -64,16 +64,16 @@
 
 ### AuthContext Integration
 
-- [ ] T009 [US1/US2] Refactor AuthContext in src/context/AuthContext.tsx: replace simulatedAuth imports with authApi imports
-- [ ] T010 [US1/US2] Update signUp function in src/context/AuthContext.tsx to call authApi.register, store tokens via tokenStorage, transform and store user
-- [ ] T011 [US1/US2] Update signIn function in src/context/AuthContext.tsx to call authApi.login, store tokens via tokenStorage, transform and store user
-- [ ] T012 [US1/US2] Update signOut function in src/context/AuthContext.tsx to call authApi.logout, clear tokens via tokenStorage.clearTokens()
-- [ ] T013 [US1/US2] Add error state management to AuthContext (setError, clearError functions exposed in context value)
+- [x] T009 [US1/US2] Refactor AuthContext in src/context/AuthContext.tsx: replace simulatedAuth imports with authApi imports
+- [x] T010 [US1/US2] Update signUp function in src/context/AuthContext.tsx to call authApi.register, store tokens via tokenStorage, transform and store user
+- [x] T011 [US1/US2] Update signIn function in src/context/AuthContext.tsx to call authApi.login, store tokens via tokenStorage, transform and store user
+- [x] T012 [US1/US2] Update signOut function in src/context/AuthContext.tsx to call authApi.logout, clear tokens via tokenStorage.clearTokens()
+- [x] T013 [US1/US2] Add error state management to AuthContext (setError, clearError functions exposed in context value)
 
 ### Form Error Handling
 
-- [ ] T014 [P] [US1/US2] Update CreateAccountForm in src/components/Auth/CreateAccountForm.tsx to display API error messages from context
-- [ ] T015 [P] [US1/US2] Update SignInForm in src/components/Auth/SignInForm.tsx to display API error messages from context
+- [x] T014 [P] [US1/US2] Update CreateAccountForm in src/components/Auth/CreateAccountForm.tsx to display API error messages from context
+- [x] T015 [P] [US1/US2] Update SignInForm in src/components/Auth/SignInForm.tsx to display API error messages from context
 
 ### Verification
 
@@ -94,19 +94,19 @@
 
 ### Token Persistence on App Load
 
-- [ ] T020 [US5] Add isInitializing state to AuthContext in src/context/AuthContext.tsx
-- [ ] T021 [US5] Implement initializeAuth function in AuthContext that checks for stored refresh token on mount, calls refreshToken API, loads user profile
-- [ ] T022 [US5] Add useEffect in AuthContext to call initializeAuth on component mount
+- [x] T020 [US5] Add isInitializing state to AuthContext in src/context/AuthContext.tsx
+- [x] T021 [US5] Implement initializeAuth function in AuthContext that checks for stored refresh token on mount, calls refreshToken API, loads user profile
+- [x] T022 [US5] Add useEffect in AuthContext to call initializeAuth on component mount
 
 ### Automatic Token Refresh
 
-- [ ] T023 [US5] Implement scheduleTokenRefresh function in AuthContext that sets a timer to refresh tokens 5 minutes before expiry
-- [ ] T024 [US5] Call scheduleTokenRefresh after successful login, registration, or token refresh
-- [ ] T025 [US5] Clear refresh timer on sign out and component unmount
+- [x] T023 [US5] Implement scheduleTokenRefresh function in AuthContext that sets a timer to refresh tokens 5 minutes before expiry
+- [x] T024 [US5] Call scheduleTokenRefresh after successful login, registration, or token refresh
+- [x] T025 [US5] Clear refresh timer on sign out and component unmount
 
 ### Multi-Tab Sync
 
-- [ ] T026 [US5] Add storage event listener in AuthContext to detect sign out from other tabs (listen for refresh_token key removal)
+- [x] T026 [US5] Add storage event listener in AuthContext to detect sign out from other tabs (listen for refresh_token key removal)
 
 ### Verification
 
@@ -126,24 +126,24 @@
 
 ### OAuth API Functions
 
-- [ ] T030 [US3] Add initiateOAuth function to src/utils/authApi.ts (calls GET /api/v1/auth/google, returns authorize_url and state)
-- [ ] T031 [US3] Add handleOAuthCallback function to src/utils/authApi.ts (sends code and state to backend callback endpoint)
-- [ ] T032 [US3] Add OAuth state storage functions to src/utils/tokenStorage.ts (setOAuthState, getOAuthState, clearOAuthState using sessionStorage)
+- [x] T030 [US3] Add initiateOAuth function to src/utils/authApi.ts (calls GET /api/v1/auth/google, returns authorize_url and state)
+- [x] T031 [US3] Add handleOAuthCallback function to src/utils/authApi.ts (sends code and state to backend callback endpoint)
+- [x] T032 [US3] Add OAuth state storage functions to src/utils/tokenStorage.ts (setOAuthState, getOAuthState, clearOAuthState using sessionStorage)
 
 ### OAuth Callback Page
 
-- [ ] T033 [US3] Create OAuthCallbackPage component in src/pages/OAuthCallbackPage.tsx (extracts code/state from URL, validates state, calls handleOAuthCallback, stores tokens, redirects to /chat or shows error)
-- [ ] T034 [US3] Add OAuth callback route to src/App.tsx (/auth/callback/:provider → OAuthCallbackPage)
+- [x] T033 [US3] Create OAuthCallbackPage component in src/pages/OAuthCallbackPage.tsx (extracts code/state from URL, validates state, calls handleOAuthCallback, stores tokens, redirects to /chat or shows error)
+- [x] T034 [US3] Add OAuth callback route to src/App.tsx (/auth/callback/:provider → OAuthCallbackPage)
 
 ### Social Button Integration
 
-- [ ] T035 [US3] Update SocialLoginButtons in src/components/Auth/SocialLoginButtons.tsx to call initiateOAuth('google'), store state, redirect to authorize_url
-- [ ] T036 [US3] Add loading state to Google button while initiating OAuth
+- [x] T035 [US3] Update SocialLoginButtons in src/components/Auth/SocialLoginButtons.tsx to call initiateOAuth('google'), store state, redirect to authorize_url
+- [x] T036 [US3] Add loading state to Google button while initiating OAuth
 
 ### AuthContext OAuth Integration
 
-- [ ] T037 [US3] Add handleOAuthSuccess function to AuthContext that stores tokens and sets user (called from OAuthCallbackPage)
-- [ ] T038 [US3] Export handleOAuthSuccess from useAuth hook
+- [x] T037 [US3] Add handleOAuthSuccess function to AuthContext that stores tokens and sets user (called from OAuthCallbackPage)
+- [x] T038 [US3] Export handleOAuthSuccess from useAuth hook
 
 ### Verification
 
@@ -162,10 +162,10 @@
 
 ### Apple-Specific Implementation
 
-- [ ] T041 [US4] Add Apple OAuth initiation to src/utils/authApi.ts (calls GET /api/v1/auth/apple)
-- [ ] T042 [US4] Update OAuthCallbackPage in src/pages/OAuthCallbackPage.tsx to handle Apple's POST callback format (form-encoded body)
-- [ ] T043 [US4] Update SocialLoginButtons in src/components/Auth/SocialLoginButtons.tsx to call initiateOAuth('apple') for Apple button
-- [ ] T044 [US4] Add loading state to Apple button while initiating OAuth
+- [x] T041 [US4] Add Apple OAuth initiation to src/utils/authApi.ts (calls GET /api/v1/auth/apple)
+- [x] T042 [US4] Update OAuthCallbackPage in src/pages/OAuthCallbackPage.tsx to handle Apple's POST callback format (form-encoded body)
+- [x] T043 [US4] Update SocialLoginButtons in src/components/Auth/SocialLoginButtons.tsx to call initiateOAuth('apple') for Apple button
+- [x] T044 [US4] Add loading state to Apple button while initiating OAuth
 
 ### Verification
 
@@ -183,9 +183,9 @@
 
 ### Enhanced Error Handling
 
-- [ ] T046 [US6] Update api.ts error handling to detect network errors (fetch fails) and return "Unable to connect. Please check your internet connection."
-- [ ] T047 [US6] Update api.ts to handle 500 errors with "Something went wrong. Please try again later."
-- [ ] T048 [US6] Update api.ts to handle rate limit errors (429) with "Too many attempts. Please wait and try again."
+- [x] T046 [US6] Update api.ts error handling to detect network errors (fetch fails) and return "Unable to connect. Please check your internet connection."
+- [x] T047 [US6] Update api.ts to handle 500 errors with "Something went wrong. Please try again later."
+- [x] T048 [US6] Update api.ts to handle rate limit errors (429) with "Too many attempts. Please wait and try again."
 - [ ] T049 [US6] Update CreateAccountForm to display field-specific errors from API validation response (error.details.field)
 - [ ] T050 [US6] Update SignInForm to display field-specific errors from API validation response
 
@@ -205,7 +205,7 @@
 - [ ] T053 [P] Verify protected route redirect: navigate to /chat when not authenticated → redirected to /auth
 - [ ] T054 [P] Verify authenticated redirect: navigate to /auth when authenticated → redirected to /chat
 - [ ] T055 [P] Verify simulated auth fallback: set VITE_USE_SIMULATED_AUTH=true → simulated auth still works for development
-- [ ] T056 Run `npm run build` to verify production build succeeds with all changes
+- [x] T056 Run `npm run build` to verify production build succeeds with all changes
 - [ ] T057 Run quickstart.md validation: follow all verification steps in quickstart.md
 
 ---
